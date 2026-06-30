@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Амира Воробьёва — репетитор начальных классов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F5F0;
+    --paper-card:#FDFCFA;
+    --ink:#2B2A28;
+    --ink-soft:#5C5A55;
+    --sage:#6E8068;
+    --sage-deep:#4F5E4A;
+    --margin-red:#B5594F;
+    --line:#E4DFD5;
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;color:var(--ink);}
+  .eyebrow{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--sage-deep);
+    font-weight:600;
+    margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:18px;height:1px;
+    background:var(--margin-red);
+  }
+  section{padding:88px 0;}
+  @media(max-width:640px){section{padding:56px 0;}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:15px 28px;
+    background:var(--sage-deep);
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,94,74,0.25);background:var(--sage);}
+  .btn:focus-visible{outline:3px solid var(--margin-red);outline-offset:3px;}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--sage-deep);background:transparent;box-shadow:none;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,245,240,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:var(--maxw);margin:0 auto;
+  }
+  .nav .logo{font-family:'Fraunces',serif;font-weight:600;font-size:19px;}
+  .nav .logo span{color:var(--margin-red);}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav .btn{padding:10px 20px;font-size:13.5px;}
+  @media(max-width:780px){.nav-links{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{padding:72px 0 64px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    gap:56px;align-items:center;
+  }
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:40px;}}
+  .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin-bottom:18px;}
+  .hero h1 em{font-style:normal;color:var(--sage-deep);}
+  .hero p.lead{font-size:18px;color:var(--ink-soft);max-width:480px;margin-bottom:30px;}
+  .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .hero-note{font-size:13px;color:var(--ink-soft);margin-top:14px;}
+
+  .photo-card{
+    position:relative;
+    aspect-ratio:4/5;
+    background:linear-gradient(160deg,#DCE3D8,#C9D4C3);
+    border-radius:var(--radius);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--sage-deep);font-family:'Fraunces',serif;font-size:16px;
+    overflow:hidden;
+  }
+  .photo-card::after{
+    content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--margin-red);opacity:.5;
+  }
+  .photo-tag{
+    position:absolute;bottom:18px;left:18px;right:18px;
+    background:rgba(253,252,250,0.92);
+    border-radius:10px;padding:12px 16px;
+    font-family:'Inter',sans-serif;font-size:13.5px;color:var(--ink);
+    display:flex;justify-content:space-between;gap:10px;
+  }
+  .photo-tag b{font-weight:700;color:var(--sage-deep);}
+
+  .stat-row{display:flex;gap:34px;margin-top:36px;flex-wrap:wrap;}
+  .stat b{font-family:'Fraunces',serif;font-size:30px;color:var(--sage-deep);display:block;}
+  .stat span{font-size:13px;color:var(--ink-soft);}
+
+  /* ===== FOR WHOM ===== */
+  .pain-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;
+  }
+  @media(max-width:900px){.pain-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:540px){.pain-grid{grid-template-columns:1fr;}}
+  .pain-card{
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .pain-card:hover{border-color:var(--sage);transform:translateY(-3px);}
+  .pain-icon{
+    width:42px;height:42px;border-radius:10px;
+    background:#E9EDE6;color:var(--sage-deep);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;font-size:20px;
+  }
+  .pain-card h3{font-size:17px;margin-bottom:8px;font-weight:600;}
+  .pain-card p{font-size:14px;color:var(--ink-soft);}
+
+  /* ===== RESULTS ===== */
+  .results{background:var(--paper-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .ba-row{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;
+  }
+  @media(max-width:860px){.ba-row{grid-template-columns:1fr;}}
+  .ba-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .ba-split{display:grid;grid-template-columns:1fr 1fr;}
+  .ba-before,.ba-after{padding:18px;text-align:center;}
+  .ba-before{background:#F2EFEA;color:var(--ink-soft);border-right:1px dashed var(--line);}
+  .ba-after{background:#EFF3ED;color:var(--sage-deep);}
+  .ba-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+  .ba-grade{font-family:'Fraunces',serif;font-size:34px;font-weight:600;}
+  .ba-quote{padding:18px 20px;font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);}
+  .ba-quote b{display:block;color:var(--ink);font-size:13.5px;margin-top:8px;font-weight:600;}
+
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;}
+  @media(max-width:860px){.reviews{grid-template-columns:1fr;}}
+  .review-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;position:relative;
+  }
+  .review-card::before{
+    content:'"';position:absolute;top:10px;right:18px;
+    font-family:'Fraunces',serif;font-size:48px;color:var(--line);
+  }
+  .review-card p{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px;}
+  .review-name{font-size:13.5px;font-weight:600;}
+  .review-meta{font-size:12.5px;color:var(--ink-soft);}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:54px;align-items:start;}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .about-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .about-photos .photo-card{aspect-ratio:1/1;font-size:13px;}
+  .about-photos .photo-card:first-child{grid-column:1/-1;aspect-ratio:16/10;}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;font-size:15.5px;}
+  .method-list{margin-top:24px;display:flex;flex-direction:column;gap:14px;}
+  .method-item{display:flex;gap:14px;align-items:flex-start;}
+  .method-dot{width:8px;height:8px;border-radius:50%;background:var(--margin-red);margin-top:8px;flex-shrink:0;}
+  .method-item b{font-weight:600;}
+  .diplomas{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+  .diploma-chip{
+    border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;font-size:12.5px;color:var(--ink-soft);
+    background:var(--paper-card);
+  }
+
+  /* ===== PROCESS ===== */
+  .timeline{margin-top:48px;position:relative;}
+  .timeline-track{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  @media(max-width:860px){.timeline-track{grid-template-columns:1fr;}}
+  .timeline-track::before{
+    content:'';position:absolute;top:19px;left:0;right:0;height:1px;background:var(--line);
+  }
+  @media(max-width:860px){.timeline-track::before{display:none;}}
+  .tl-step{position:relative;padding-top:50px;}
+  @media(max-width:860px){.tl-step{padding-top:0;padding-left:50px;}}
+  .tl-num{
+    position:absolute;top:0;left:0;
+    width:38px;height:38px;border-radius:50%;
+    background:var(--paper);border:1.5px solid var(--sage-deep);
+    color:var(--sage-deep);font-family:'Fraunces',serif;font-weight:600;
+    display:flex;align-items:center;justify-content:center;font-size:15px;
+  }
+  @media(max-width:860px){.tl-num{top:0;}}
+  .tl-step h3{font-size:15.5px;margin-bottom:8px;}
+  .tl-step p{font-size:13.5px;color:var(--ink-soft);}
+
+  .format-row{
+    display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;
+  }
+  .format-pill{
+    border:1px solid var(--line);border-radius:999px;
+    padding:10px 18px;font-size:13.5px;
+    background:var(--paper-card);
+    display:flex;align-items:center;gap:8px;
+  }
+  .format-pill b{color:var(--sage-deep);}
+
+  /* ===== FAQ ===== */
+  .faq-list{margin-top:36px;border-top:1px solid var(--line);}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;
+    padding:20px 4px;display:flex;justify-content:space-between;align-items:center;
+    cursor:pointer;font-family:'Inter',sans-serif;font-size:16px;font-weight:600;color:var(--ink);
+  }
+  .faq-q:focus-visible{outline:2px solid var(--sage-deep);outline-offset:4px;}
+  .faq-icon{
+    width:24px;height:24px;flex-shrink:0;position:relative;margin-left:16px;
+  }
+  .faq-icon::before,.faq-icon::after{
+    content:'';position:absolute;background:var(--sage-deep);
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .faq-icon::before{width:14px;height:2px;}
+  .faq-icon::after{width:2px;height:14px;transition:transform .25s ease;}
+  .faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .faq-a p{padding:0 4px 20px;font-size:14.5px;color:var(--ink-soft);max-width:680px;}
+
+  /* ===== CTA (без цены) ===== */
+  .pricing{
+    background:var(--sage-deep);
+    color:#F4F1EA;
+    border-radius:20px;
+    padding:56px 44px;
+    margin-top:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .pricing::before{
+    content:'';position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--margin-red);
+  }
+  .cta-single{max-width:600px;}
+  .cta-single h2{color:#fff;font-size:32px;margin:6px 0 16px;}
+  .cta-single p{color:#DCE3D8;font-size:15.5px;margin-bottom:28px;max-width:480px;}
+  .cta-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+  .btn-ghost-light{
+    background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost-light:hover{border-color:#fff;background:transparent;box-shadow:none;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:48px 0 36px;border-top:1px solid var(--line);}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-row .logo{font-family:'Fraunces',serif;font-weight:600;}
+  .footer-links{display:flex;gap:20px;font-size:13.5px;color:var(--ink-soft);}
+  .footer-bottom{margin-top:24px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Амира Воробьёва<span>.</span></div>
+    <nav class="nav-links">
+      <a href="#about">О преподавателе</a>
+      <a href="#results">Результаты</a>
+      <a href="#process">Занятия</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="#cta" class="btn">Записаться</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Репетитор 1–4 класс</div>
+      <h1>Помогаю ученикам начальной школы <em>полюбить</em> математику и русский язык</h1>
+      <p class="lead">Индивидуальные занятия для тех, кто готовится к школе, закрывает пробелы в программе или готовится к ВПР — без давления и зубрёжки.</p>
+      <div class="hero-cta-row">
+        <a href="#cta" class="btn">Записаться на бесплатное занятие</a>
+        <a href="#about" class="btn btn-ghost">Узнать о преподавателе</a>
+      </div>
+      <div class="hero-note">Первое занятие — диагностическое, бесплатно</div>
+      <div class="stat-row">
+        <div class="stat"><b>40+</b><span>учеников за 2 года</span></div>
+        <div class="stat"><b>92%</b><span>видят рост за 2 месяца</span></div>
+        <div class="stat"><b>4.9</b><span>средняя оценка родителей</span></div>
+      </div>
+    </div>
+    <div class="photo-card">
+      Фото преподавателя
+      <div class="photo-tag">Амира Воробьёва <b>учитель начальных классов</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section id="forwhom">
+  <div class="wrap">
+    <div class="eyebrow">Кому подойдут занятия</div>
+    <h2>Если знакомо хотя бы одно из этого</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">①</div>
+        <h3>Готовимся к школе</h3>
+        <p>Учим читать, считать и не бояться первого класса — в игровой форме.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">②</div>
+        <h3>Не успевает за программой</h3>
+        <p>Разбираем темы заново в своём темпе, без спешки и стресса.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">③</div>
+        <h3>Есть пробелы</h3>
+        <p>После болезни, переезда или смены школы — собираем картину заново.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">④</div>
+        <h3>Готовимся к ВПР</h3>
+        <p>Разбираем формат, снимаем тревожность перед проверочной работой.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="results">
+  <div class="wrap">
+    <div class="eyebrow">Результаты</div>
+    <h2>Что меняется у учеников</h2>
+
+    <div class="ba-row">
+      <div class="ba-card">
+        <div class="ba-split">
+          <div class="ba-before"><div class="ba-label">Было</div><div class="ba-grade">3</div></div>
+          <div class="ba-after"><div class="ba-label">Стало</div><div class="ba-grade">5</div></div>
+        </div>
+        <div class="ba-quote">По математике, 2 класс<b>за 2,5 месяца</b></div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-split">
+          <div class="ba-before"><div class="ba-label">Было</div><div class="ba-grade">3</div></div>
+          <div class="ba-after"><div class="ba-label">Стало</div><div class="ba-grade">4</div></div>
+        </div>
+        <div class="ba-quote">Русский язык, 3 класс<b>за 1,5 месяца</b></div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-split">
+          <div class="ba-before"><div class="ba-label">Было</div><div class="ba-grade">тревога</div></div>
+          <div class="ba-after"><div class="ba-label">Стало</div><div class="ba-grade">5</div></div>
+        </div>
+        <div class="ba-quote">ВПР, 4 класс<b>прошла без слёз</b></div>
+      </div>
+    </div>
+
+    <div class="reviews">
+      <div class="review-card">
+        <p>Сын перестал бояться математики, начал сам проситься заниматься. Видим разницу уже через месяц.</p>
+        <div class="review-name">Мария, мама Тимура</div>
+        <div class="review-meta">2 класс</div>
+      </div>
+      <div class="review-card">
+        <p>Очень терпеливый и структурный подход, объясняет так, что дочь сама всё пересказывает мне вечером.</p>
+        <div class="review-name">Ольга, мама Сони</div>
+        <div class="review-meta">1 класс</div>
+      </div>
+      <div class="review-card">
+        <p>Готовились к ВПР, переживали сильно — в итоге написала на отлично и без стресса.</p>
+        <div class="review-name">Дмитрий, папа Артёма</div>
+        <div class="review-meta">4 класс</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos">
+      <div class="photo-card">Фото из класса</div>
+      <div class="photo-card">С учеником</div>
+      <div class="photo-card">Диплом / сертификат</div>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">О преподавателе</div>
+      <h2>5 лет в школе научили меня главному — не бывает «неспособных» детей</h2>
+      <p>Работаю с учениками 1–4 классов более 3 лет, из них 5 лет — учителем в общеобразовательной школе. За это время поняла: чаще всего дело не в способностях ребёнка, а в том, что объяснили «не на его языке».</p>
+      <p>Использую методику, которая опирается на интерес и игру, а не на давление и оценки — и это даёт устойчивый результат, а не разовый рывок перед контрольной.</p>
+      <div class="method-list">
+        <div class="method-item"><div class="method-dot"></div><div><b>Диагностика перед стартом</b> — понимаю, где именно пробел, а не «подтягиваю всё подряд».</div></div>
+        <div class="method-item"><div class="method-dot"></div><div><b>Индивидуальный план</b> — под программу конкретной школы и темп ребёнка.</div></div>
+        <div class="method-item"><div class="method-dot"></div><div><b>Обратная связь родителям</b> — короткий отчёт после каждого занятия.</div></div>
+      </div>
+      <div class="diplomas">
+        <div class="diploma-chip">Диплом педагогического колледжа</div>
+        <div class="diploma-chip">Сертификат по работе с ОВЗ</div>
+        <div class="diploma-chip">Курс «Методика начальной школы», 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="eyebrow">Как проходят занятия</div>
+    <h2>Прозрачный процесс с первого занятия</h2>
+    <div class="timeline">
+      <div class="timeline-track">
+        <div class="tl-step"><div class="tl-num">1</div><h3>Диагностика</h3><p>Бесплатное занятие, чтобы понять уровень и найти точные пробелы.</p></div>
+        <div class="tl-step"><div class="tl-num">2</div><h3>План занятий</h3><p>Составляю индивидуальную программу под цель и темп ребёнка.</p></div>
+        <div class="tl-step"><div class="tl-num">3</div><h3>Регулярные занятия</h3><p>1–2 раза в неделю по 45–60 минут, онлайн или очно.</p></div>
+        <div class="tl-step"><div class="tl-num">4</div><h3>Отчёт родителям</h3><p>Короткая обратная связь после каждого занятия в мессенджере.</p></div>
+      </div>
+    </div>
+    <div class="format-row">
+      <div class="format-pill">Формат: <b>онлайн / очно</b></div>
+      <div class="format-pill">Длительность: <b>45–60 мин</b></div>
+      <div class="format-pill">Периодичность: <b>1–2 раза в неделю</b></div>
+      <div class="format-pill">Материалы: <b>включены</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow">Вопросы</div>
+    <h2>То, что обычно спрашивают родители</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Что если ребёнок стесняется и не хочет заниматься?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Первое занятие всегда диагностическое и без давления — это знакомство, а не проверка. Большинство детей раскрепощаются уже к середине первой встречи.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Что если после пары занятий не понравится?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Можно остановиться в любой момент без объяснений — занятия не привязаны к долгосрочному пакету или предоплате за месяцы вперёд.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Какие гарантии результата вы даёте?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Гарантировать оценку невозможно — это зависит и от ребёнка, и от школы. Но я фиксирую исходный уровень на диагностике и показываю динамику каждые несколько занятий, чтобы прогресс был виден объективно.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Можно перенести или отменить занятие?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Да, если предупредить минимум за 12 часов — перенесём без потери оплаченного занятия.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Нужен ли определённый учебник или программа?<span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Нет, работаю по программе конкретной школы ребёнка — на диагностике уточняю, что используется на уроках, и подстраиваюсь под неё.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="wrap">
+    <div class="pricing">
+      <div class="cta-single">
+        <div class="eyebrow" style="color:#DCE3D8;">Следующий шаг</div>
+        <h2>Начнём с бесплатной диагностики</h2>
+        <p>30 минут, чтобы понять уровень ребёнка, найти главный пробел в знаниях и предложить план занятий — без оплаты и обязательств.</p>
+        <div class="cta-actions">
+          <button class="btn">Записаться на диагностику</button>
+          <a href="#" class="btn btn-ghost-light">Написать в Telegram</a>
+        </div>
+        <div class="hero-note" style="color:#DCE3D8;">Ответ в течение дня · можно отменить или перенести бесплатно</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="logo">Амира Воробьёва</div>
+      <div class="footer-links">
+        <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+        <a href="#">Telegram</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Амира Воробьёва. Репетитор начальных классов.</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{
+      if(o!==item){o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight=null;}
+    });
+    if(isOpen){
+      item.classList.remove('open');
+      a.style.maxHeight = null;
+    } else {
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+</script>
+</body>
+</html>
